@@ -1,0 +1,35 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+.box {
+  width: 260px;
+  margin: 80px auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
+}
+
+#count {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+button {
+  padding: 10px 15px;
+  font-size: 15px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+#inc {
+  background: #2e7d32;
+}
+
+#dec {
+  background: #c62828;
+}

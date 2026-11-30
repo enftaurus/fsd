@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form>
+    <h2>College Admission Form</h2>
+
+    <fieldset>
+      <legend>Personal Details</legend>
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name">
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email">
+
+      <label>Gender</label>
+      <div class="group">
+        <label class="radio"><input type="radio" name="gender" checked><span></span>Male</label>
+        <label class="radio"><input type="radio" name="gender"><span></span>Female</label>
+        <label class="radio"><input type="radio" name="gender"><span></span>Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Course Details</legend>
+      <label>Course</label>
+      <select>
+        <option>B.Tech CSE</option>
+        <option>B.Tech ECE</option>
+        <option>B.Tech Mechanical</option>
+      </select>
+
+      <label>Hobbies</label>
+      <div class="group">
+        <label class="check"><input type="checkbox" checked><span></span>Sports</label>
+        <label class="check"><input type="checkbox"><span></span>Music</label>
+        <label class="check"><input type="checkbox"><span></span>Reading</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Address</legend>
+      <textarea rows="3" placeholder="Enter your address"></textarea>
+    </fieldset>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

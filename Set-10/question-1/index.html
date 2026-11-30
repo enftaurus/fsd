@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Types of URLs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Absolute, Relative and Root-Relative URLs</h1>
+
+  <h2>1. Absolute URL</h2>
+  <p>Contains the full address: protocol + domain + path. Works from any page.</p>
+  <code>&lt;a href="https://www.google.com/search"&gt;Google&lt;/a&gt;</code>
+  <p>Example: <a href="https://www.google.com" target="_blank">https://www.google.com</a></p>
+
+  <h2>2. Relative URL</h2>
+  <p>Path is relative to the <b>current file's folder</b>. No protocol or domain.</p>
+  <code>&lt;a href="pages/about.html"&gt;About&lt;/a&gt;</code>
+  <p>Example: <a href="pages/about.html">pages/about.html</a> (goes into the pages folder)</p>
+
+  <h2>3. Root-Relative URL</h2>
+  <p>Starts with <b>/</b>. Path starts from the root of the website (domain), not the current folder.</p>
+  <code>&lt;a href="/pages/contact.html"&gt;Contact&lt;/a&gt;</code>
+  <p>Example: <a href="/pages/contact.html">/pages/contact.html</a> (open this page using a server like Live Server)</p>
+
+  <h2>Comparison</h2>
+  <table>
+    <tr><th>Type</th><th>Example</th><th>Starts from</th></tr>
+    <tr><td>Absolute</td><td>https://site.com/pages/a.html</td><td>Full web address</td></tr>
+    <tr><td>Relative</td><td>pages/a.html, ../a.html</td><td>Current folder</td></tr>
+    <tr><td>Root-relative</td><td>/pages/a.html</td><td>Website root</td></tr>
+  </table>
+</body>
+</html>

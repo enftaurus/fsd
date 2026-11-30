@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form>
+    <h2>Registration Form</h2>
+
+    <label>Username (4-12 letters/numbers)</label>
+    <input type="text" name="username" required minlength="4" maxlength="12" pattern="[A-Za-z0-9]+">
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password (min 6 characters)</label>
+    <input type="password" name="password" required minlength="6">
+
+    <label>Phone (10 digits)</label>
+    <input type="tel" name="phone" required pattern="[0-9]{10}" title="Enter 10 digit number">
+
+    <label>Age (18 - 60)</label>
+    <input type="number" name="age" required min="18" max="60">
+
+    <label>Date of Birth</label>
+    <input type="date" name="dob" required>
+
+    <label>Website</label>
+    <input type="url" name="website" placeholder="https://">
+
+    <label><input type="checkbox" required> I accept the terms</label>
+
+    <button type="submit">Register</button>
+  </form>
+</body>
+</html>
