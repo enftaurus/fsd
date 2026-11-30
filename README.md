@@ -1,7 +1,7 @@
 # FSD Lab - Set 1 to Set 15
 
 Each set has two folders: `question-1` and `question-2`.
-Every set folder has a `README.md` with theory, how to run, and viva questions.
+Every set folder has a `README.md` with theory, how to run, and viva questions with answers.
 
 ## How to run
 

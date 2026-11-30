@@ -44,12 +44,28 @@ curl -X POST http://localhost:3000/patients -H "Content-Type: application/json" 
 - **events module:** after admission `hospitalEvents.emit('patientAdmitted', patient)`; the listener logs it.
 - `process.uptime()` gives how long the server has been running (seconds).
 
-## Viva Questions
-1. How do you read a POST body using only the http module?
-2. What is a stream? What are the `data` and `end` events?
-3. How do you filter data using query parameters?
-4. What is a health check endpoint used for?
-5. What is the events module? Explain `on`, `emit`, `once`.
-6. What is an error-first callback?
-7. Difference between Express and the plain http module.
-8. What is `JSON.parse` and `JSON.stringify`?
+## Viva Questions and Answers
+
+**1. How do you read a POST body using only the http module?**
+The body comes in chunks. Collect them with `req.on('data', chunk => body += chunk)` and when `req.on('end')` fires, parse it with `JSON.parse(body)`.
+
+**2. What is a stream? What are the `data` and `end` events?**
+A stream sends data piece by piece instead of all at once. `data` fires for each chunk received; `end` fires when all data has arrived.
+
+**3. How do you filter data using query parameters?**
+Read the values with `searchParams.get('room')` and `get('type')`, then use `array.filter()` to keep only matching patients.
+
+**4. What is a health check endpoint used for?**
+A simple URL that tells if the server is running (returns status OK). Used by monitoring tools and load balancers.
+
+**5. What is the events module? Explain `on`, `emit`, `once`.**
+Built-in module providing EventEmitter. `on` adds a listener that runs every time, `emit` fires the event, `once` adds a listener that runs only the first time.
+
+**6. What is an error-first callback?**
+A callback where the first parameter is the error and second is the result: `callback(err, patient)`. If err is null, the operation succeeded.
+
+**7. Difference between Express and the plain http module.**
+With http we parse URLs, methods and the body manually. Express gives easy routing (`app.get`), middleware, `req.params`, `req.body`, `res.json` - less code.
+
+**8. What is `JSON.parse` and `JSON.stringify`?**
+`JSON.parse` converts a JSON string into a JS object. `JSON.stringify` converts a JS object into a JSON string (to send in a response).

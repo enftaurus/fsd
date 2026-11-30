@@ -34,14 +34,34 @@ Open http://localhost:5173
 
 **ES6 used:** arrow functions (`selectOption = (option) => {...}`), `const`/`let`, template literals, destructuring.
 
-## Viva Questions
-1. How do you add an element to the DOM using JavaScript?
-2. How do you remove an element?
-3. What is `classList.toggle`?
-4. What is the difference between props and state?
-5. Which component holds the state in the quiz? Why?
-6. How is the score updated?
-7. Why is `setState` used instead of `this.state.score = ...`?
-8. What are arrow functions? Why use them for class methods?
-9. What is conditional rendering?
-10. What are the lifecycle methods of a class component?
+## Viva Questions and Answers
+
+**1. How do you add an element to the DOM using JavaScript?**
+Create it with `document.createElement('li')`, set its content, then add it with `parent.appendChild(li)`.
+
+**2. How do you remove an element?**
+`element.remove()` or `parent.removeChild(element)`.
+
+**3. What is `classList.toggle`?**
+Adds the class if it is not there, removes it if it is. Used to mark a task done/undone.
+
+**4. What is the difference between props and state?**
+Props come from the parent and are read-only. State belongs to the component and changes with setState. Here question data is a prop; current/score/selected are state.
+
+**5. Which component holds the state in the quiz? Why?**
+QuizController. It controls the whole quiz flow and passes the needed data down to QuestionCard and Result.
+
+**6. How is the score updated?**
+On Next, if `selected === questions[current].answer`, score is increased by 1 using `setState`.
+
+**7. Why is `setState` used instead of `this.state.score = ...`?**
+Direct assignment does not re-render. setState updates state and tells React to re-render the UI.
+
+**8. What are arrow functions? Why use them for class methods?**
+Short syntax functions without their own `this`. As class methods they keep `this` pointing to the component, so no `.bind(this)` is needed.
+
+**9. What is conditional rendering?**
+Showing different JSX based on a condition: `if (finished) return <Result />`.
+
+**10. What are the lifecycle methods of a class component?**
+Mounting: constructor, render, componentDidMount. Updating: render, componentDidUpdate. Unmounting: componentWillUnmount.

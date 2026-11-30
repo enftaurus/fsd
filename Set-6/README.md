@@ -50,16 +50,40 @@ curl -X DELETE http://localhost:3000/students/<id>
 - **Blocking vs non-blocking:** `readFileSync` waits, `readFile` does not wait (callback runs later).
 - `_id` is the unique id MongoDB gives to every document.
 
-## Viva Questions
-1. What are semantic tags? Why use them?
-2. Difference between `<section>` and `<article>`.
-3. What is MongoDB? How is it different from SQL databases?
-4. What is Mongoose? What is a Schema and a Model?
-5. What is CRUD? Which Mongoose methods did you use?
-6. How do you connect MongoDB with Node?
-7. What is `res.redirect()`? What status code does it use?
-8. What is EventEmitter used for here?
-9. What is `_id` in MongoDB?
-10. What does `{ new: true }` do?
-11. Difference between PUT and PATCH.
-12. What is MERN stack?
+## Viva Questions and Answers
+
+**1. What are semantic tags? Why use them?**
+Tags whose name tells the meaning of the content: header, nav, main, section, article, aside, footer. They help SEO, screen readers (accessibility) and make code easy to read.
+
+**2. Difference between `<section>` and `<article>`.**
+`<section>` is a thematic group of content in a page (About, Contact). `<article>` is independent content that makes sense on its own (blog post, project card).
+
+**3. What is MongoDB? How is it different from SQL databases?**
+MongoDB is a NoSQL document database. Data is stored as JSON-like documents in collections, with a flexible schema. SQL databases store data in tables with fixed rows and columns and use SQL queries and joins.
+
+**4. What is Mongoose? What is a Schema and a Model?**
+Mongoose is an ODM library to work with MongoDB in Node. Schema defines the structure (fields, types, required). Model is created from the schema and is used to query the collection (`Student.find()`).
+
+**5. What is CRUD? Which Mongoose methods did you use?**
+Create, Read, Update, Delete. Used `Student.create()`, `Student.find()`, `Student.findByIdAndUpdate()`, `Student.findByIdAndDelete()`.
+
+**6. How do you connect MongoDB with Node?**
+`mongoose.connect('mongodb://127.0.0.1:27017/studentdb')` - it returns a promise; `.then()` for success, `.catch()` for error.
+
+**7. What is `res.redirect()`? What status code does it use?**
+It sends the browser to another URL. Default status is 302 (Found / temporary redirect). 301 is a permanent redirect.
+
+**8. What is EventEmitter used for here?**
+To fire a `studentCreated` event after a student is saved; the listener logs "Student Created". It separates the main work from side work like logging or emails.
+
+**9. What is `_id` in MongoDB?**
+A unique ObjectId that MongoDB adds automatically to every document. It works like a primary key.
+
+**10. What does `{ new: true }` do?**
+In `findByIdAndUpdate`, it returns the updated document. Without it, Mongoose returns the old document.
+
+**11. Difference between PUT and PATCH.**
+PUT replaces the whole resource. PATCH updates only the given fields. (In our code PUT updates given fields too, as Mongoose only changes what is sent.)
+
+**12. What is MERN stack?**
+MongoDB (database), Express (backend framework), React (frontend), Node.js (runtime). All use JavaScript.

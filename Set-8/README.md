@@ -35,14 +35,34 @@ Open http://localhost:5173
 - Props are **read-only**. Data flows one way: parent to child.
 - The ternary operator is used for conditional text: `{props.inStock ? 'In Stock' : 'Out of Stock'}`.
 
-## Viva Questions
-1. What does `required` do?
-2. What is the `pattern` attribute? Write a pattern for a 10-digit phone number.
-3. Difference between `maxlength` and `max`.
-4. What are `:valid` and `:invalid`?
-5. Is HTML validation enough for security? (No - server side validation is also needed.)
-6. What are props?
-7. Can a child component change props?
-8. What is one-way data flow?
-9. What is prop drilling?
-10. How do you give default values to props?
+## Viva Questions and Answers
+
+**1. What does `required` do?**
+The form cannot be submitted if that field is empty; the browser shows a message.
+
+**2. What is the `pattern` attribute? Write a pattern for a 10-digit phone number.**
+It checks the value against a regular expression. 10-digit phone: `pattern="[0-9]{10}"`.
+
+**3. Difference between `maxlength` and `max`.**
+`maxlength` limits the number of characters in text. `max` limits the value of a number or date input.
+
+**4. What are `:valid` and `:invalid`?**
+CSS pseudo classes that match inputs that pass or fail validation. Used to show green/red borders.
+
+**5. Is HTML validation enough for security?**
+No. Users can turn it off or send requests directly. Validation must also be done on the server.
+
+**6. What are props?**
+Data passed from parent component to child component, like HTML attributes. Read in the child as `props.name`.
+
+**7. Can a child component change props?**
+No, props are read-only. To change data, the parent changes its state and passes new props.
+
+**8. What is one-way data flow?**
+Data flows only from parent to child through props. The child sends changes back only by calling functions given by the parent.
+
+**9. What is prop drilling?**
+Passing props through many levels of components that do not need them, just to reach a deep child. Solved with Context API or Redux.
+
+**10. How do you give default values to props?**
+Using default values in destructuring: `function ProductDetails({ price = 0 })`, or `ProductDetails.defaultProps = { price: 0 }` (older way).
