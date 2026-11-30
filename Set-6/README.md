@@ -15,6 +15,8 @@
 **Needs MongoDB running** on `mongodb://127.0.0.1:27017` (install MongoDB Community, or use Docker:
 `docker run -d -p 27017:27017 mongo`). To use MongoDB Atlas instead, set `MONGO_URI` before running.
 
+**On Windows / MongoDB not installed:** follow [question-2/MONGODB_WINDOWS_SETUP.md](question-2/MONGODB_WINDOWS_SETUP.md) - full steps from install to testing.
+
 **Run:**
 ```
 cd question-2

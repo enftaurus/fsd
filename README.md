@@ -37,4 +37,6 @@ Run only one backend at a time, or stop the old one first (Ctrl + C).
 
 Testing POST/PUT/DELETE routes: use Postman, Thunder Client (VS Code) or the `curl` commands given in each README.
 
+Set 6 Question 2 needs MongoDB. Windows setup from scratch: [Set-6/question-2/MONGODB_WINDOWS_SETUP.md](Set-6/question-2/MONGODB_WINDOWS_SETUP.md)
+
 See [VIVA.md](VIVA.md) for common viva questions on HTML, CSS, JS, React and Node.
